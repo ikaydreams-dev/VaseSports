@@ -1,0 +1,115 @@
+/* ===== CEO HERO ===== */
+.ceo-hero {
+  padding: 120px 48px 40px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.ceo-hero .eyebrow {
+  margin-bottom: 12px;
+}
+
+/* ===== CEO FEATURE IMAGE ===== */
+.ceo-feature-image {
+  width: 100%;
+  height: 520px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.ceo-feature-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+/* ===== BIO SECTION ===== */
+.bio-section {
+  background: var(--bg);
+}
+
+.bio-section .container {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 70px;
+  align-items: start;
+}
+
+.bio__text {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.bio__blockquote {
+  border-left: 2px solid var(--accent);
+  padding: 18px 0 18px 26px;
+  margin: 32px 0;
+}
+
+.bio__blockquote p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text);
+  font-style: italic;
+}
+
+.bio__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: 100px;
+}
+
+.bio__photo {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.bio__card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 28px;
+}
+
+.bio__card-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.bio__card-text {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1000px) {
+  .bio-section .container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .bio__sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .ceo-hero {
+    padding: 110px 24px 36px;
+  }
+  .ceo-feature-image {
+    height: 300px;
+  }
+  .bio__photo {
+    display: none;
+  }
+}
