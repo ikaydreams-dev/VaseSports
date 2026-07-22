@@ -35,7 +35,7 @@ const Footer = () => {
         </div>
       </div>
       <div className="footer__bottom">
-        <p>© 2025 Vase Sports. All rights reserved.</p>
+        <p>© 2026 Vase Sports. All rights reserved.</p>
         <div className="footer__socials">
           <a href="https://www.instagram.com/thevasesports" target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href="https://web.facebook.com/people/VASE-Sports/100079468856750/" target="_blank" rel="noopener noreferrer">Facebook</a>

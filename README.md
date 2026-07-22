@@ -135,4 +135,4 @@ The application can be deployed to any static hosting service that supports Node
 
 ## License
 
-All rights reserved. Copyright 2025 Vase Sports.
+All rights reserved. Copyright 2026 Vase Sports.
