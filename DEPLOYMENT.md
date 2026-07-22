@@ -1,208 +1,176 @@
-# 🚀 Deployment Guide - Vase Sports
+# Deployment Guide
 
-## Quick Deploy to Render
+## Prerequisites
 
-### 1. **Prepare Repository**
+- Git installed and configured
+- GitHub account
+- Render account (or other hosting platform)
+
+## Deploying to Render
+
+### Step 1: Push to GitHub
+
+The code is already pushed to: https://github.com/ikaydreams-dev/VaseSports.git
+
+If you need to push updates:
 
 ```bash
-# Initialize git (if not already done)
-git init
-
-# Add all files
 git add .
-
-# Commit
-git commit -m "Initial commit - Vase Sports React app"
-
-# Push to GitHub
-git remote add origin YOUR_GITHUB_REPO_URL
-git branch -M main
-git push -u origin main
+git commit -m "Your commit message"
+git push origin main
 ```
 
-### 2. **Deploy on Render**
+### Step 2: Create Static Site on Render
 
-1. Go to [Render Dashboard](https://dashboard.render.com/)
-2. Click **"New +"** → **"Static Site"**
-3. Connect your GitHub repository
-4. Configure:
-   - **Name:** `vase-sports`
-   - **Branch:** `main`
-   - **Build Command:** `npm install && npm run build`
-   - **Publish Directory:** `dist`
-5. Click **"Create Static Site"**
+1. Log in to your Render dashboard at https://dashboard.render.com
+2. Click "New +" and select "Static Site"
+3. Connect your GitHub account if not already connected
+4. Select the VaseSports repository
+5. Configure the following settings:
+   - Name: vase-sports (or your preferred name)
+   - Branch: main
+   - Build Command: `npm install && npm run build`
+   - Publish Directory: `dist`
+6. Click "Create Static Site"
 
-### 3. **Environment Variables (Optional)**
+### Step 3: Configure Environment Variables (Optional)
 
-If you want to use environment variables:
+If you want to use Formspree for the contact form:
 
-1. In Render Dashboard, go to your site
-2. Click **"Environment"** tab
-3. Add:
-   - `VITE_FORMSPREE_ID` = `your_formspree_id`
+1. Go to your site's Environment tab in Render
+2. Add the following environment variable:
+   - Key: `VITE_FORMSPREE_ID`
+   - Value: Your Formspree form ID
+3. Trigger a manual deploy to apply changes
 
-### 4. **Custom Domain (Optional)**
+### Step 4: Custom Domain (Optional)
 
-1. In Render, go to **"Settings"** → **"Custom Domain"**
-2. Add your domain
-3. Update DNS records as instructed
+1. Go to Settings in your Render dashboard
+2. Scroll to Custom Domain section
+3. Add your domain name
+4. Update your DNS records as instructed by Render
+5. Wait for DNS propagation (can take up to 48 hours)
 
-## 📋 Pre-Deployment Checklist
+## Deploying to Other Platforms
 
-- [ ] Test build locally: `npm run build`
-- [ ] Test preview: `npm run preview`
-- [ ] All images load correctly
-- [ ] All routes work
-- [ ] Mobile menu works
-- [ ] Form works (or placeholder text is clear)
-- [ ] Update Formspree ID
-- [ ] Remove console.logs
-- [ ] Test on mobile
-
-## 🔧 Build Commands
+### Vercel
 
 ```bash
-# Install dependencies
-npm install
+npm install -g vercel
+vercel
+```
 
-# Development
-npm run dev
+Follow the prompts to deploy.
 
-# Build for production
+### Netlify
+
+1. Install Netlify CLI: `npm install -g netlify-cli`
+2. Run: `netlify deploy`
+3. Follow prompts and select `dist` as publish directory
+
+### GitHub Pages
+
+Add to package.json scripts:
+
+```json
+"predeploy": "npm run build",
+"deploy": "gh-pages -d dist"
+```
+
+Install gh-pages: `npm install --save-dev gh-pages`
+
+Deploy: `npm run deploy`
+
+## Environment Variables
+
+The application uses the following environment variables:
+
+- `VITE_FORMSPREE_ID` - Formspree form ID for contact form submissions
+
+To set up locally, create a `.env.local` file:
+
+```
+VITE_FORMSPREE_ID=your_form_id_here
+```
+
+## Testing Before Deployment
+
+Always test the production build locally before deploying:
+
+```bash
 npm run build
-
-# Preview production build
 npm run preview
 ```
 
-## 📁 Project Structure (Clean)
+Visit http://localhost:4173 to test the production build.
 
-```
-TheVaseSports/
-├── public/
-│   └── images/             # All images
-├── src/
-│   ├── components/         # Reusable components
-│   │   ├── Navbar.jsx
-│   │   ├── Footer.jsx
-│   │   └── ScrollReveal.jsx
-│   ├── pages/             # Page components
-│   │   ├── Home.jsx & Home.css
-│   │   ├── About.jsx & About.css
-│   │   ├── CEO.jsx & CEO.css
-│   │   ├── Projects.jsx & Projects.css
-│   │   └── Contact.jsx & Contact.css
-│   ├── App.jsx            # Main app with routing
-│   ├── App.css            # Global styles
-│   └── main.jsx           # Entry point
-├── archive/               # Old HTML files (not deployed)
-├── .env.example           # Environment template
-├── .gitignore            # Git ignore rules
-├── index.html            # HTML template
-├── package.json          # Dependencies
-├── vite.config.js        # Vite config
-└── README.md             # Documentation
-```
+## Post-Deployment Checklist
 
-## 🌐 Routes
+After deployment, verify:
 
-- `/` - Home page
-- `/about` - About page
-- `/ceo` - CEO biography
-- `/projects` - Projects showcase
-- `/contact` - Contact form
+- All pages load correctly
+- Navigation works on all pages
+- Images display properly
+- Mobile menu functions
+- Contact form submits (if Formspree is configured)
+- All links work
+- Site is responsive on mobile devices
 
-## 🔑 Environment Variables
+## Troubleshooting
 
-Create `.env.local` file (don't commit this):
+### Build Fails
 
-```env
-VITE_FORMSPREE_ID=your_actual_formspree_id
-```
+- Check that all dependencies are in package.json
+- Verify Node.js version is 18 or higher
+- Run `npm install` locally and test build
+- Check build logs for specific errors
 
-## 📧 Setup Formspree
+### Images Not Loading
 
-1. Go to [Formspree.io](https://formspree.io)
-2. Sign up (free plan available)
-3. Create new form
-4. Copy the form ID (e.g., `xpzabcde`)
-5. Add to `.env.local` or Render environment variables
-6. Form will send to: `thevasesports@gmail.com`
+- Verify images are in `public/images/` directory
+- Check image paths start with `/images/` in code
+- Ensure image files were committed to git
 
-## 🐛 Troubleshooting
+### Routes Return 404
 
-### Build fails on Render
-- Check build logs
-- Verify `npm run build` works locally
-- Check node version (should be 18+)
+- For Render: Should handle automatically
+- For other platforms: Configure redirects to index.html
+- Create `_redirects` file in public folder if needed
 
-### Images not loading
-- Check `/public/images/` folder exists
-- Verify image paths start with `/images/`
-- Check image names match exactly
+### Form Not Working
 
-### Routes show 404
-- Render should handle this automatically for SPAs
-- Verify `dist/_redirects` or similar is created
-
-### Form not working
-- Check Formspree ID is set
-- Test in production (Formspree might block localhost)
+- Verify VITE_FORMSPREE_ID is set in environment variables
+- Check Formspree dashboard for submissions
+- Test form in production (some services block localhost)
 - Check browser console for errors
 
-## 📱 Testing
+## Updating the Site
 
-Before deploying:
+To deploy updates:
 
-```bash
-# Build locally
-npm run build
+1. Make changes to code
+2. Test locally with `npm run dev`
+3. Test production build with `npm run build && npm run preview`
+4. Commit changes: `git add . && git commit -m "Description"`
+5. Push to GitHub: `git push origin main`
+6. Render will automatically rebuild and deploy
 
-# Preview the build
-npm run preview
+## Build Information
 
-# Open http://localhost:4173
-```
+- Build command: `npm install && npm run build`
+- Output directory: `dist`
+- Estimated build time: 1-2 minutes
+- Estimated bundle size: ~290 KB
 
-Test all:
-- ✅ Pages load
-- ✅ Navigation works
-- ✅ Images show
-- ✅ Mobile menu works
-- ✅ Form submits
-- ✅ Animations work
+## Support
 
-## 🎉 Post-Deployment
+For deployment issues:
 
-After successful deployment:
+- Render documentation: https://render.com/docs
+- Vite documentation: https://vitejs.dev/guide/
+- React Router documentation: https://reactrouter.com/
 
-1. ✅ Test live site on desktop
-2. ✅ Test on mobile devices
-3. ✅ Test all forms
-4. ✅ Check Google PageSpeed Insights
-5. ✅ Setup Google Analytics (optional)
-6. ✅ Submit to Google Search Console
-7. ✅ Test all social media link sharing
+For site-specific questions:
 
-## 🔄 Updates
-
-To update the site:
-
-```bash
-# Make changes
-git add .
-git commit -m "Your update message"
-git push
-
-# Render will auto-deploy
-```
-
-## 📞 Support
-
-- **Email:** thevasesports@gmail.com
-- **Phone:** +233 27 598 7137
-- **Location:** Accra, Ghana
-
----
-
-Built with ❤️ using React + Vite
+- Email: thevasesports@gmail.com
+- Phone: +233 27 598 7137

@@ -1,174 +1,248 @@
-# 📁 Vase Sports - Clean Project Structure
+# Project Structure
 
-## ✅ Production-Ready Structure
+## Directory Overview
 
 ```
 TheVaseSports/
-│
-├── 📄 Configuration Files
-│   ├── .env.example           # Environment variables template
-│   ├── .gitignore            # Git ignore rules
-│   ├── index.html            # HTML template for Vite
-│   ├── package.json          # Dependencies & scripts
-│   ├── vite.config.js        # Vite configuration
-│   ├── README.md             # Main documentation
-│   └── DEPLOYMENT.md         # Deployment guide
-│
-├── 🎨 Source Code (src/)
-│   ├── main.jsx              # App entry point
-│   ├── App.jsx               # Main app with React Router
-│   ├── App.css               # Global styles
-│   │
-│   ├── 🧩 components/        # Reusable components
-│   │   ├── Navbar.jsx        # Navigation + mobile menu
-│   │   ├── Footer.jsx        # Footer with links
-│   │   └── ScrollReveal.jsx  # Animation wrapper
-│   │
-│   └── 📄 pages/             # Page components
-│       ├── Home.jsx          # Homepage
-│       ├── Home.css          # Homepage styles
-│       ├── About.jsx         # About page
-│       ├── About.css         # About styles
-│       ├── CEO.jsx           # CEO biography
-│       ├── CEO.css           # CEO styles
-│       ├── Projects.jsx      # Projects showcase
-│       ├── Projects.css      # Projects styles
-│       ├── Contact.jsx       # Contact form
-│       └── Contact.css       # Contact styles
-│
-├── 🖼️ Public Assets (public/)
-│   └── images/               # All images
+├── public/
+│   └── images/
 │       ├── vase-sports-logo.png
 │       ├── ceo-portrait.webp
 │       ├── fifa-agent-license.jpg
 │       ├── team-photo.webp
 │       └── u19-team.jpg
-│
-├── 📦 Build Output (dist/)
-│   └── [Generated on build]
-│
-├── 📚 Archive (archive/)
-│   ├── old-html/             # Original HTML files
-│   ├── images/               # Original images folder
-│   ├── script.js             # Old JavaScript
-│   ├── style.css             # Old CSS
-│   └── *.md                  # Old documentation
-│
-└── 🔧 Dependencies (node_modules/)
-    └── [Auto-generated]
+├── src/
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── Footer.jsx
+│   │   └── ScrollReveal.jsx
+│   ├── pages/
+│   │   ├── Home.jsx
+│   │   ├── Home.css
+│   │   ├── About.jsx
+│   │   ├── About.css
+│   │   ├── CEO.jsx
+│   │   ├── CEO.css
+│   │   ├── Projects.jsx
+│   │   ├── Projects.css
+│   │   ├── Contact.jsx
+│   │   └── Contact.css
+│   ├── App.jsx
+│   ├── App.css
+│   └── main.jsx
+├── .env.example
+├── .gitignore
+├── DEPLOYMENT.md
+├── README.md
+├── index.html
+├── package.json
+├── vite.config.js
+└── archive/
 ```
 
-## 📊 File Count
+## Source Files (src/)
 
-- **Pages:** 5 (Home, About, CEO, Projects, Contact)
-- **Components:** 3 (Navbar, Footer, ScrollReveal)
-- **Images:** 5 (all optimized)
-- **CSS Files:** 6 (1 global + 5 page-specific)
-- **Total Source Files:** ~15 files
-- **Total Size:** <1MB (excluding node_modules)
+### Entry Point
 
-## 🎯 What's Deployed
+**main.jsx**
+- Application entry point
+- Renders root React component
+- Mounts application to DOM
 
-Only these folders go to production:
-- ✅ `src/` - All React code
-- ✅ `public/` - Images and static assets
-- ✅ `index.html` - HTML template
-- ✅ `vite.config.js` - Build config
-- ✅ `package.json` - Dependencies
+### Application Core
 
-**NOT deployed (in .gitignore):**
-- ❌ `node_modules/` - Too large, reinstalled on server
-- ❌ `archive/` - Old HTML files, not needed
-- ❌ `dist/` - Build output, regenerated on deploy
-- ❌ `.env.local` - Private environment variables
+**App.jsx**
+- Main application component
+- Configures React Router
+- Defines all routes
+- Wraps pages with Navbar and Footer
 
-## 🚀 Deploy Checklist
+**App.css**
+- Global application styles
+- CSS variables for colors and fonts
+- Base component styles
+- Utility classes
 
-Before pushing to GitHub:
+### Components (src/components/)
 
-```bash
-# 1. Test build
-npm run build
+**Navbar.jsx**
+- Fixed navigation bar
+- Mobile hamburger menu
+- Active link highlighting
+- Scroll-based styling
 
-# 2. Preview build
-npm run preview
+**Footer.jsx**
+- Site footer with links
+- Contact information
+- Social media links
+- Copyright notice
 
-# 3. Check all pages work
-# Visit each route and test
+**ScrollReveal.jsx**
+- Animation wrapper component
+- Intersection Observer implementation
+- Configurable delay
+- Fade-in and slide-up animations
 
-# 4. Initialize git (if not done)
-git init
+### Pages (src/pages/)
 
-# 5. Add files
-git add .
+Each page consists of a JSX component file and a CSS file.
 
-# 6. Commit
-git commit -m "Initial deployment - Vase Sports"
+**Home.jsx / Home.css**
+- Homepage hero section
+- Services accordion
+- Mission statement
+- About snippet
 
-# 7. Push to GitHub
-git remote add origin YOUR_REPO_URL
-git push -u origin main
-```
+**About.jsx / About.css**
+- Company overview
+- Team information
+- Service details
+- Call-to-action section
 
-Then deploy on Render with:
-- **Build Command:** `npm install && npm run build`
-- **Publish Directory:** `dist`
+**CEO.jsx / CEO.css**
+- CEO biography
+- Professional credentials
+- FIFA license display
+- Personal mission statement
 
-## 📝 File Sizes (Optimized)
+**Projects.jsx / Projects.css**
+- Project showcase cards
+- Past initiatives
+- Tournament highlights
+- Event information
 
-```
-dist/index.html              0.49 kB
-dist/assets/index.css       19.48 kB (gzipped: 4.36 kB)
-dist/assets/index.js       269.16 kB (gzipped: 81.47 kB)
-```
+**Contact.jsx / Contact.css**
+- Application form
+- Form validation
+- Success state handling
+- Formspree integration
 
-Total production build: **~290 kB** (very lightweight! ⚡)
+## Public Assets (public/)
 
-## 🎨 Technology Stack
+### Images Directory
 
-- **React 19.2.8** - UI library
-- **React Router 7.18.1** - Client-side routing
-- **Vite 8.1.5** - Build tool (super fast!)
-- **Pure CSS** - No CSS frameworks
-- **No jQuery** - Pure vanilla JS in React
+All images are stored in `public/images/` and accessed via `/images/` paths.
 
-## ✨ Features
+**vase-sports-logo.png**
+- Company logo
+- Used in navbar and footer
+- PNG format with transparency
+- 14.4 KB
 
-- ✅ Fully responsive (mobile-first)
-- ✅ Smooth scroll animations
-- ✅ Mobile hamburger menu
-- ✅ Service accordion on home
-- ✅ Working contact form
-- ✅ Client-side routing (SPA)
-- ✅ SEO-friendly structure
-- ✅ Fast loading (<300KB total)
+**ceo-portrait.webp**
+- CEO professional photograph
+- Used on CEO page
+- WebP format for optimization
+- 68.4 KB
 
-## 🔄 Development Workflow
+**fifa-agent-license.jpg**
+- FIFA agent certification
+- Displayed on CEO page
+- JPEG format
+- 65.9 KB
 
-```bash
-# Install dependencies
-npm install
+**team-photo.webp**
+- Team group photograph
+- Used on multiple pages
+- WebP format
+- 74.4 KB
 
-# Start development server
-npm run dev
-# Visit http://localhost:5173
+**u19-team.jpg**
+- U19 tournament photo
+- Used on projects page
+- JPEG format
+- 166.1 KB
 
-# Build for production
-npm run build
+## Configuration Files
 
-# Preview production build
-npm run preview
-```
+**.env.example**
+- Environment variable template
+- Documents required variables
+- Not committed to version control
 
-## 📞 Contact
+**.gitignore**
+- Specifies files to exclude from git
+- Includes node_modules, dist, .env files
 
-- **Website:** thevasesports.com (after deployment)
-- **Email:** thevasesports@gmail.com
-- **Phone:** +233 27 598 7137
-- **Location:** Accra, Ghana
+**package.json**
+- Project dependencies
+- Build scripts
+- Project metadata
 
----
+**vite.config.js**
+- Vite build configuration
+- React plugin setup
 
-**Status:** ✅ **PRODUCTION READY**
+**index.html**
+- HTML template for Vite
+- Single page application entry
+- Meta tags and title
 
-All pages built, images optimized, structure clean, ready to deploy!
+## Build Output (dist/)
+
+Generated by `npm run build`. Not committed to version control.
+
+Contains:
+- Compiled JavaScript bundle
+- Compiled CSS bundle
+- Optimized assets
+- index.html with injected scripts
+
+## Archive Directory
+
+Contains original HTML files and documentation from conversion process. Not deployed to production.
+
+## File Sizes
+
+### Source Code
+- Total source files: 29 files
+- Total lines of code: ~2,934 lines
+
+### Build Output
+- index.html: 0.49 KB
+- CSS bundle: 19.48 KB (4.36 KB gzipped)
+- JS bundle: 269.16 KB (81.47 KB gzipped)
+- Total: ~290 KB
+
+### Images
+- Total: 5 images
+- Combined size: ~389 KB
+
+## Routes
+
+Application uses React Router for client-side routing:
+
+- `/` - Home page
+- `/about` - About page
+- `/ceo` - CEO biography page
+- `/projects` - Projects showcase page
+- `/contact` - Contact form page
+
+All routes are defined in `App.jsx` and use the same Navbar and Footer components.
+
+## Dependencies
+
+### Production Dependencies
+- react: ^19.2.8
+- react-dom: ^19.2.8
+- react-router-dom: ^7.18.1
+
+### Development Dependencies
+- @vitejs/plugin-react: ^6.0.4
+- vite: ^8.1.5
+
+## Development Workflow
+
+1. Source code is in `src/` directory
+2. Public assets in `public/` directory
+3. Development server runs with `npm run dev`
+4. Production build outputs to `dist/` directory
+5. Build is deployed to hosting platform
+
+## Notes
+
+- All CSS is modular (global + page-specific)
+- No CSS preprocessors or frameworks used
+- Images are optimized for web
+- Code follows React best practices
+- Component structure is reusable and maintainable

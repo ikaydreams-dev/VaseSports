@@ -1,96 +1,138 @@
-# Vase Sports - React Application
+# Vase Sports
 
 A dynamic sports management agency website built with React, Vite, and React Router.
 
-🚀 **Live Site:** [Deploy on Render](https://render.com)
+## Overview
 
-## ✅ Fixed Issues
+This is the official website for Vase Sports, a sports management agency based in Accra, Ghana. The site showcases services, team information, projects, and provides a contact form for athlete applications.
 
-1. **Image paths corrected** - Changed `.avif` to `.png` for logo
-2. **Navigation consistency** - Added "Projects" to both desktop and mobile nav
-3. **Duplicate CSS removed** - Cleaned up redundant media queries
-4. **React conversion complete** - Full CEO page converted to React with same design
+## Technology Stack
 
-## 🚀 Getting Started
+- React 19.2.8
+- React Router DOM 7.18.1
+- Vite 8.1.5
+- Pure CSS (no frameworks)
+
+## Project Structure
+
+```
+src/
+  components/
+    Navbar.jsx          - Navigation component with mobile menu
+    Footer.jsx          - Footer component with links and contact info
+    ScrollReveal.jsx    - Animation wrapper component
+  pages/
+    Home.jsx           - Homepage with hero, services, and about section
+    Home.css
+    About.jsx          - About page with team info and service details
+    About.css
+    CEO.jsx            - CEO biography page
+    CEO.css
+    Projects.jsx       - Projects showcase page
+    Projects.css
+    Contact.jsx        - Contact form page
+    Contact.css
+  App.jsx             - Main application with routing
+  App.css             - Global styles
+  main.jsx            - Application entry point
+
+public/
+  images/
+    vase-sports-logo.png
+    ceo-portrait.webp
+    fifa-agent-license.jpg
+    team-photo.webp
+    u19-team.jpg
+```
+
+## Development
+
+### Prerequisites
+
+- Node.js 18 or higher
+- npm
 
 ### Installation
-
-Dependencies are already installed. If you need to reinstall:
 
 ```bash
 npm install
 ```
 
-### Development
-
-Start the development server:
+### Running Development Server
 
 ```bash
 npm run dev
 ```
 
-The app will be available at `http://localhost:5173`
+The application will be available at http://localhost:5173
 
-### Build for Production
+### Building for Production
 
 ```bash
 npm run build
 ```
 
+Build output will be in the `dist` directory.
+
 ### Preview Production Build
 
 ```bash
-npm preview
+npm run preview
 ```
 
-## 📁 Project Structure
+## Environment Variables
+
+Create a `.env.local` file in the root directory:
 
 ```
-TheVaseSports/
-├── public/
-│   └── images/          # All image assets
-├── src/
-│   ├── components/
-│   │   ├── Navbar.jsx   # Navigation with mobile menu
-│   │   ├── Footer.jsx   # Footer component
-│   │   └── ScrollReveal.jsx  # Scroll animation wrapper
-│   ├── pages/
-│   │   ├── CEO.jsx      # CEO page (fully converted)
-│   │   ├── Home.jsx     # Home page placeholder
-│   │   ├── About.jsx    # About page placeholder
-│   │   ├── Projects.jsx # Projects page placeholder
-│   │   └── Contact.jsx  # Contact page placeholder
-│   ├── App.jsx          # Main app with routing
-│   ├── App.css          # Global styles
-│   └── main.jsx         # Entry point
-├── index.html           # HTML template
-└── vite.config.js       # Vite configuration
+VITE_FORMSPREE_ID=your_formspree_form_id
 ```
 
-## 🎨 Features
+The contact form uses Formspree for form submissions. Replace `your_formspree_form_id` with your actual Formspree form ID.
 
-- ✅ Fully responsive design
-- ✅ Smooth scroll animations
-- ✅ Mobile navigation menu
-- ✅ Sticky navbar with scroll effect
-- ✅ React Router for navigation
-- ✅ Same design and layout as original HTML
+## Deployment
 
-## 📝 Next Steps
+### Render Deployment
 
-The CEO page is fully converted. To complete the conversion:
+1. Push code to GitHub repository
+2. Create new Static Site on Render
+3. Configure build settings:
+   - Build Command: `npm install && npm run build`
+   - Publish Directory: `dist`
+4. Add environment variables if needed
+5. Deploy
 
-1. Convert `index-old.html` → `Home.jsx`
-2. Convert `about.html` → `About.jsx`
-3. Convert `projects.html` → `Projects.jsx`
-4. Convert `contact.html` → `Contact.jsx`
+### Other Platforms
 
-Each page follows the same pattern as CEO.jsx with ScrollReveal components and the same styling.
+The application can be deployed to any static hosting service that supports Node.js builds:
+- Vercel
+- Netlify
+- GitHub Pages
+- Cloudflare Pages
 
-## 🖼️ Images
+## Routes
 
-All images are in `/public/images/`:
-- `LWVNEWIcLIptJxosJq4jePKNHs.png` - Logo
-- `a5LjWtWjMZKDysVO8VKiypY7c.webp` - CEO photo
-- `jEKoXspon4l9iGeo8PqVTBye0.jpg` - FIFA license
-- Other images available for other pages
+- `/` - Home page
+- `/about` - About page
+- `/ceo` - CEO biography
+- `/projects` - Projects showcase
+- `/contact` - Contact form
+
+## Features
+
+- Responsive design for all screen sizes
+- Mobile navigation menu
+- Animated sections with scroll reveal
+- Interactive service accordion on home page
+- Contact form with validation
+- Client-side routing
+
+## Contact Information
+
+- Email: thevasesports@gmail.com
+- Phone: +233 27 598 7137
+- Location: Accra, Ghana
+
+## License
+
+All rights reserved. Copyright 2025 Vase Sports.
